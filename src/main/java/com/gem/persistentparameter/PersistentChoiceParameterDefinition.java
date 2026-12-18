@@ -99,7 +99,8 @@ public class PersistentChoiceParameterDefinition extends SimpleParameterDefiniti
 
   private static List<String> splitChoices(String choices)
   {
-    return Arrays.asList(choices.split(CHOICES_DELIMITER));
+    // A final blank line is an explicit choice, just like a leading blank line.
+    return Arrays.asList(choices.split(CHOICES_DELIMITER, -1));
   }
 
   @Override
